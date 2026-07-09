@@ -1,0 +1,6 @@
+Total Revenue = SUM('Table'[Premium_Amount])
+Total Claims Paid = SUM('Table'[Approved_Amount])
+Total Profit = [Total Revenue] - [Total Claims Paid]
+Total Policies = DISTINCTCOUNT('Table'[Policy_ID])
+Profit Margin = DIVIDE([Total Profit], [Total Revenue], 0)
+Policy_Duration_Days = DATEDIFF('Table'[Policy_Start_Date], 'Table'[Policy_End_Date], DAY)

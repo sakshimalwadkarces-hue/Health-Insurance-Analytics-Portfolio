@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakshi Malwadkar | Data Analytics Portfolio</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <!-- Starts in Dark Mode for Premium Feel -->
+
+    <!-- Floating Back to Home Button -->
+    <a href="#home" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-heart-pulse logo-icon"></i>
+            <span class="logo-text">DataForge</span>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="#home"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+            <li><a href="#workflow"><i class="fa-solid fa-network-wired"></i> <span>Project Workflow</span></a></li>
+            <li><a href="#practicals"><i class="fa-solid fa-briefcase"></i> <span>Practicals (1-10)</span></a></li>
+            <li><a href="#explorer"><i class="fa-solid fa-folder-tree"></i> <span>File Explorer</span></a></li>
+            <li><a href="#analytics"><i class="fa-solid fa-chart-line"></i> <span>Live Analytics</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- Top Navigation Bar (Settings, Profile, Theme) -->
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search portfolio...">
+            </div>
+            <div class="topbar-actions">
+                <a href="https://github.com/SakshiMalwadkar" target="_blank" class="btn-github">
+                    <i class="fa-brands fa-github"></i> GitHub Portfolio
+                </a>
+                <button id="themeToggle" class="btn-icon" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">SM</div>
+                    <span class="user-name">Sakshi Malwadkar</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. Hero / Home Section -->
+        <section id="home" class="hero section-padding">
+            <div class="hero-content" data-aos="fade-up">
+                <div class="badge">Enterprise Healthcare Analytics Capstone</div>
+                <h1>Health-Sync Analytics Platform</h1>
+                <p class="subtitle">Engineered by Sakshi Malwadkar</p>
+                <p class="hero-desc">An end-to-end data architecture project transforming raw healthcare claims into automated business intelligence, SQL models, and interactive Python applications.</p>
+                <div class="hero-buttons">
+                    <a href="#workflow" class="btn btn-primary"><i class="fa-solid fa-route"></i> View Roadmap</a>
+                    <a href="#practicals" class="btn btn-secondary"><i class="fa-solid fa-folder-open"></i> Access Files</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Integrated Workflow Section -->
+        <section id="workflow" class="section-padding" data-aos="fade-up">
+            <h2 class="section-title">Project Roadmap & Workflow</h2>
+            
+            <div class="flow-diagram" style="margin-bottom: 60px;">
+                <div class="glass-card flow-node">Raw Dataset</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Data Dictionary</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Excel Cleaning</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">EDA</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power Query</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power BI</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Python</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Visualization</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Automation</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node" style="background: var(--accent); color: white;">Deployment</div>
+            </div>
+
+            <h3 style="text-align: center; color: var(--primary); margin-bottom: 40px; font-size: 2rem;">Project Timeline</h3>
+            
+            <div class="timeline-container">
+                <div class="timeline-card left" data-aos="fade-right">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Completed</span>
+                        <h3>Practical 1: Dataset Acquisition</h3>
+                        <p><strong>Objective:</strong> Secure and understand the raw data structure.</p>
+                        <p><strong>Tools:</strong> Excel, Git.</p>
+                    </div>
+                </div>
+                <div class="timeline-card right" data-aos="fade-left">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Completed</span>
+                        <h3>Practical 2: Excel Cleaning</h3>
+                        <p><strong>Objective:</strong> Remove duplicates, handle missing values.</p>
+                        <p><strong>Tools:</strong> Excel.</p>
+                    </div>
+                </div>
+                <div class="timeline-card left" data-aos="fade-right">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Completed</span>
+                        <h3>Practical 3 & 4: Dashboards & ETL</h3>
+                        <p><strong>Objective:</strong> Create pivot tables and automate queries.</p>
+                        <p><strong>Tools:</strong> Excel, Power Query.</p>
+                    </div>
+                </div>
+                <div class="timeline-card right" data-aos="fade-left">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Completed</span>
+                        <h3>Practical 5 & 6: Power BI & DAX</h3>
+                        <p><strong>Objective:</strong> Build custom measures and executive UI.</p>
+                        <p><strong>Tools:</strong> Power BI.</p>
+                    </div>
+                </div>
+                <div class="timeline-card left" data-aos="fade-right">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Completed</span>
+                        <h3>Practical 7, 8, 9: Python Engineering</h3>
+                        <p><strong>Objective:</strong> Advanced cleaning, feature engineering, and stats.</p>
+                        <p><strong>Tools:</strong> Pandas, NumPy, Matplotlib.</p>
+                    </div>
+                </div>
+                <div class="timeline-card right" data-aos="fade-left">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Completed</span>
+                        <h3>Practical 10: Automation App</h3>
+                        <p><strong>Objective:</strong> Wrap scripts into a web application.</p>
+                        <p><strong>Tools:</strong> Streamlit, GitHub.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Practicals Section -->
+        <section id="practicals" class="section-padding" data-aos="fade-up">
+            <h2 class="section-title">Execution Directory (Practicals 1-10)</h2>
+            <div class="grid-3" id="practicals-grid">
+                
+                <!-- Practicals 1 to 10 with precise folder links -->
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">01</span> <h3>Excel Cleaning</h3></div>
+                    <p>Raw data ingestion and structural preparation.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_01_Excel_Cleaning/dataset_raw.csv" target="_blank"><i class="fa-solid fa-file-csv"></i> Raw Data</a>
+                        <a href="../../Practical_01_Excel_Cleaning/report_p1.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P1</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">02</span> <h3>Stats & Outliers</h3></div>
+                    <p>Statistical summaries and anomaly formatting.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_02_Statistics_Outliers/stats_summary.xlsx.csv" target="_blank"><i class="fa-solid fa-table"></i> Stats Summary</a>
+                        <a href="../../Practical_02_Statistics_Outliers/report_p2.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P2</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">03</span> <h3>Pivot Dashboard</h3></div>
+                    <p>Interactive Excel pivot tables and charts.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_03_Pivot_Dashboard/pivot_dashboard.xlsx" target="_blank"><i class="fa-solid fa-file-excel"></i> Pivot Dashboard</a>
+                        <a href="../../Practical_03_Pivot_Dashboard/report_p3.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P3</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">04</span> <h3>PowerQuery ETL</h3></div>
+                    <p>Automated data transformation pipelines.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_04_PowerQuery_ETL/" target="_blank"><i class="fa-solid fa-folder"></i> Open Folder</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">05</span> <h3>DAX Modeling</h3></div>
+                    <p>Power BI model and custom DAX logic.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_05_DAX_Modeling/dax_formulas.txt" target="_blank"><i class="fa-solid fa-code"></i> DAX Formulas</a>
+                        <a href="../../Practical_05_DAX_Modeling/report_p5.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P5</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">06</span> <h3>Exec. Dashboard</h3></div>
+                    <p>Power BI reporting layer for stakeholders.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_06_Executive_Dashboard/Executive_Report.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> PDF Report</a>
+                        <a href="../../Practical_06_Executive_Dashboard/report_p6.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P6</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">07</span> <h3>Pandas Inspection</h3></div>
+                    <p>Python data profiling and audits.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_07_Pandas_Inspection/07_inspection.ipynb" target="_blank"><i class="fab fa-python"></i> Jupyter Notebook</a>
+                        <a href="../../Practical_07_Pandas_Inspection/report_p7.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P7</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">08</span> <h3>Data Wrangling</h3></div>
+                    <p>Programmatic pipeline engineering.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_08_Data_Wrangling/clean_dataset.py" target="_blank"><i class="fab fa-python"></i> clean_dataset.py</a>
+                        <a href="../../Practical_08_Data_Wrangling/report_p8.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P8</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">09</span> <h3>Statistical EDA</h3></div>
+                    <p>Correlation matrices and summaries.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_09_Statistical_EDA/09_statistics.ipynb" target="_blank"><i class="fab fa-python"></i> 09_statistics.ipynb</a>
+                        <a href="../../Practical_09_Statistical_EDA/correlation_matrix.csv" target="_blank"><i class="fa-solid fa-table"></i> Correlation Matrix</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card highlight-card">
+                    <div class="prac-header"><span class="prac-num">10</span> <h3>Visualizations</h3></div>
+                    <p>Streamlit automation engine and visual charts.</p>
+                    <div class="file-links">
+                        <a href="../../Capstone_Auto_EDA_App/app.py" target="_blank"><i class="fab fa-python"></i> app.py (Streamlit)</a>
+                        <a href="../../Practical_10_Visualizations/10_visuals.ipynb" target="_blank"><i class="fab fa-python"></i> 10_visuals.ipynb</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Exploration Section -->
+        <section id="explorer" class="section-padding" data-aos="fade-up">
+            <h2 class="section-title">Directory Exploration</h2>
+            <div class="glass-card tree-view-container">
+                <ul id="folder-tree" class="tree-root">
+                    <!-- Injected via JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5. Analytics Section -->
+        <section id="analytics" class="section-padding" data-aos="fade-up">
+            <h2 class="section-title">Interactive Health Analytics</h2>
+            <div class="chart-grid">
+                <div class="glass-card chart-card large"><canvas id="claimsChart"></canvas></div>
+                <div class="glass-card chart-card"><canvas id="demographicsChart"></canvas></div>
+                <div class="glass-card chart-card"><canvas id="profitChart"></canvas></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

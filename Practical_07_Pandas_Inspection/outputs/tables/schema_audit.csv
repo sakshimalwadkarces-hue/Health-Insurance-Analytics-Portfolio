@@ -1,0 +1,41 @@
+column,dtype,missing,unique,sample
+Policy_ID,str,0,15000,POL100000
+Customer_ID,str,0,15000,CUST200000
+Claim_ID,str,0,15000,CLM300000
+Customer_Name,str,0,300,Manish Mehta
+Age,int64,0,53,61
+Gender,str,0,2,Male
+Marital_Status,str,0,2,Single
+Occupation,str,0,6,Student
+Annual_Income,int64,0,28,2200000
+City,str,0,10,Lucknow
+State,str,0,9,UP
+Insurance_Plan,str,0,3,Silver
+Policy_Type,str,0,3,Senior
+Coverage_Amount,int64,0,18,800000
+Premium_Amount,int64,0,481,54900
+Policy_Start_Date,str,0,1461,2023-10-22
+Policy_End_Date,str,0,1344,2024-10-22
+Renewal_Date,str,0,1344,2024-10-07
+Policy_Tenure_Years,int64,0,4,4
+Renewal_Status,str,0,3,Renewed
+BMI,float64,0,171,27.9
+Blood_Group,str,0,8,B+
+Smoker,str,0,2,Yes
+Alcohol,str,0,2,Yes
+Chronic_Disease,str,7477,4,Diabetes
+Dependents,int64,0,6,5
+Hospital_Name,str,0,6,Medanta
+Hospital_Visits,int64,0,9,7
+Claim_Date,str,0,1756,2023-12-17
+Claim_Type,str,1666,5,Surgery
+Claim_Amount,int64,0,297,60000
+Approved_Amount,int64,0,10135,0
+Claim_Status,str,0,4,Pending
+Processing_Days,int64,0,30,5
+Fraud_Risk,str,0,3,Medium
+Payment_Method,str,0,4,Cash
+Agent_Name,str,0,100,Agent 12
+Branch,str,0,20,Branch 17
+Customer_Satisfaction,int64,0,5,3
+Policy_Channel,str,0,2,Offline

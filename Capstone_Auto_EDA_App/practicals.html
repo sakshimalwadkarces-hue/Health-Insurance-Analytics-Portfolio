@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practicals | Sakshi Malwadkar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-heart-pulse logo-icon"></i>
+            <span class="logo-text">DataForge</span>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> <span>Welcome Home</span></a></li>
+            <li><a href="workflow.html"><i class="fa-solid fa-network-wired"></i> <span>Project Workflow</span></a></li>
+            <li class="active"><a href="practicals.html"><i class="fa-solid fa-briefcase"></i> <span>Practicals (1-10)</span></a></li>
+            <li><a href="explorer.html"><i class="fa-solid fa-folder-tree"></i> <span>File Explorer</span></a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-line"></i> <span>Live Analytics</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search portfolio...">
+            </div>
+            <div class="topbar-actions">
+                <button id="themeToggle" class="btn-icon"><i class="fa-solid fa-sun"></i></button>
+                <div class="user-profile">
+                    <div class="avatar">SM</div>
+                    <span class="user-name">Sakshi Malwadkar</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="section-padding" data-aos="fade-up">
+            <h2 class="section-title">Execution Directory (Practicals 1-10)</h2>
+            <div class="grid-3" id="practicals-grid">
+                
+                <div class="glass-card practical-card">
+                    <div class="prac-header"><span class="prac-num">01</span> <h3>Excel Cleaning</h3></div>
+                    <p>Raw data ingestion and structural preparation.</p>
+                    <div class="file-links">
+                        <a href="../../Practical_01_Excel_Cleaning/dataset_raw.csv" target="_blank"><i class="fa-solid fa-file-csv"></i> Raw Data</a>
+                        <a href="../../Practical_01_Excel_Cleaning/report_p1.md" target="_blank"><i class="fa-solid fa-file-lines"></i> Report P1</a>
+                    </div>
+                </div>
+
+                <div class="glass-card practical-card highlight-card">
+                    <div class="prac-header"><span class="prac-num">10</span> <h3>Visualizations</h3></div>
+                    <p>Streamlit automation engine and visual charts.</p>
+                    <div class="file-links">
+                        <a href="../../Capstone_Auto_EDA_App/app.py" target="_blank"><i class="fab fa-python"></i> app.py (Streamlit)</a>
+                        <a href="../../Practical_10_Visualizations/10_visuals.ipynb" target="_blank"><i class="fab fa-python"></i> 10_visuals.ipynb</a>
+                    </div>
+                </div>
+                </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

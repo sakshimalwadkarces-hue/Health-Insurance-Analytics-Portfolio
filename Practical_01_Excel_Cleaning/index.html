@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Insurance Analytics | Project Roadmap</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-blue: #0A2540;
+            --accent-teal: #00B4D8;
+            --light-teal: #90E0EF;
+            --bg-gradient: linear-gradient(135deg, #E0FBFC, #F3F4F6);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-main: #2D3748;
+            --text-light: #4A5568;
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            
+            /* Dark Mode Variables */
+            --dark-bg: linear-gradient(135deg, #0F172A, #1E293B);
+            --dark-glass: rgba(30, 41, 59, 0.7);
+            --dark-text: #F8FAFC;
+            --dark-text-light: #CBD5E1;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        body.dark-mode .glass-card, 
+        body.dark-mode .sidebar {
+            background: var(--dark-glass);
+            border-color: rgba(255,255,255,0.1);
+            color: var(--dark-text);
+        }
+        body.dark-mode p, body.dark-mode .subtitle {
+            color: var(--dark-text-light);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+        
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        body.dark-mode .sidebar-logo { color: var(--accent-teal); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 600;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background: var(--accent-teal);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem 4rem;
+            width: calc(100% - 280px);
+        }
+
+        /* Typography & Layout */
+        h1, h2, h3 { color: var(--primary-blue); margin-bottom: 1rem; }
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color: var(--accent-teal); }
+        
+        section {
+            padding: 4rem 0;
+            min-height: 80vh;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary { background: var(--primary-blue); color: white; }
+        .btn-primary:hover { background: var(--accent-teal); box-shadow: 0 4px 15px rgba(0, 180, 216, 0.4); }
+        .btn-secondary { background: white; color: var(--primary-blue); border: 2px solid var(--primary-blue); }
+        .btn-secondary:hover { background: var(--primary-blue); color: white; }
+
+        /* Hero Section */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+        }
+        
+        #hero h1 { font-size: 4rem; margin-bottom: 0.5rem; background: -webkit-linear-gradient(45deg, var(--primary-blue), var(--accent-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        body.dark-mode #hero h1 { background: -webkit-linear-gradient(45deg, var(--light-teal), var(--accent-teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        #hero .subtitle { font-size: 1.5rem; color: var(--text-light); margin-bottom: 2rem; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; }
+
+        /* Flowcharts & Architecture */
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        .flow-node {
+            width: 300px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .flow-arrow {
+            color: var(--accent-teal);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--accent-teal);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+        .timeline-card {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+        .timeline-card.left { left: 0; text-align: right; }
+        .timeline-card.right { left: 50%; }
+        .timeline-card::after {
+            content: '';
+            position: absolute;
+            width: 25px; height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid var(--accent-teal);
+            top: 15px; border-radius: 50%; z-index: 1;
+        }
+        .timeline-card.right::after { left: -16px; }
+        .card-content { padding: 1.5rem; }
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #FFD166; color: #333;
+            margin-bottom: 1rem;
+        }
+
+        /* Folder Structure */
+        .code-block {
+            background: #1E1E1E;
+            color: #D4D4D4;
+            padding: 2rem;
+            border-radius: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        /* Tools */
+        .tool-card { text-align: center; padding: 2rem; }
+        .tool-card i { font-size: 3rem; color: var(--accent-teal); margin-bottom: 1rem; }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Toggle Button */
+        .theme-toggle {
+            position: absolute;
+            top: 2rem; right: 2rem;
+            background: none; border: none;
+            font-size: 1.5rem; color: inherit; cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar { transform: translateX(-100%); transition: 0.3s; }
+            .main-content { margin-left: 0; width: 100%; padding: 2rem; }
+            .timeline-container::after { left: 31px; }
+            .timeline-card { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-card.left { text-align: left; left: 0; }
+            .timeline-card.right { left: 0; }
+            .timeline-card.left::after, .timeline-card.right::after { left: 15px; }
+            .grid-4, .grid-3 { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+            #hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar glass-card">
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-heart-pulse"></i> DataForge
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#folder-structure">Structure</a></li>
+            <li><a href="#tools">Tools Used</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#deliverables">Deliverables</a></li>
+            <li><a href="#learning">Learning</a></li>
+            <li><a href="#final-output">Outcome</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Hero Section -->
+        <section id="hero" class="animate-on-scroll">
+            <div class="glass-card" style="text-align: center; padding: 4rem;">
+                <h1>Healthcare Insurance Analytics</h1>
+                <p class="subtitle">End-to-End Data Analytics Project Roadmap</p>
+                <div class="hero-buttons">
+                    <a href="#workflow" class="btn btn-primary"><i class="fa-solid fa-database"></i> View Dataset Workflow</a>
+                    <a href="https://github.com" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview">
+            <h2 class="section-title">Project Overview</h2>
+            <div class="grid-2">
+                <div class="glass-card animate-on-scroll">
+                    <h3><i class="fa-solid fa-bullseye"></i> Project Objective</h3>
+                    <p>To analyze healthcare insurance claims data, identify cost drivers, and build an automated EDA pipeline that empowers stakeholders to make data-driven decisions regarding policy pricing and risk management.</p>
+                </div>
+                <div class="glass-card animate-on-scroll">
+                    <h3><i class="fa-solid fa-file-csv"></i> Dataset</h3>
+                    <p>Comprehensive insurance claims dataset including patient demographics, medical history, BMI, smoking status, region, and associated medical charges over a 5-year period.</p>
+                </div>
+                <div class="glass-card animate-on-scroll">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Expected Outcome</h3>
+                    <p>A fully deployed Streamlit application and Power BI Executive Dashboard providing interactive visualizations, automated anomaly detection, and comprehensive data documentation.</p>
+                </div>
+                <div class="glass-card animate-on-scroll">
+                    <h3><i class="fa-solid fa-chart-line"></i> Business Goal</h3>
+                    <p>Reduce operational bottlenecks in data processing by 40% and provide actionable insights that could optimize premium pricing strategies by identifying high-risk demographic clusters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture">
+            <h2 class="section-title">Project Architecture</h2>
+            <div class="flow-diagram animate-on-scroll">
+                <div class="glass-card flow-node">Dataset</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Excel Cleaning</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Excel EDA</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power Query</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power BI Modeling</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power BI Dashboard</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Python Cleaning</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Python EDA</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Visualization</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Automation App</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node" style="background: var(--primary-blue); color: white;">GitHub Portfolio</div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline">
+            <h2 class="section-title">Project Timeline (Practicals)</h2>
+            <div class="timeline-container">
+                
+                <!-- Practicals 1 to 10 -->
+                <div class="timeline-card left animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 1: Dataset Acquisition</h3>
+                        <p><strong>Objective:</strong> Secure and understand the raw data structure.</p>
+                        <p><strong>Deliverables:</strong> Raw CSV, Initial Data Dictionary.</p>
+                        <p><strong>Tools:</strong> Excel, Git.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-card right animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 2: Excel Cleaning</h3>
+                        <p><strong>Objective:</strong> Remove duplicates, handle missing values.</p>
+                        <p><strong>Deliverables:</strong> Cleaned XLSX file.</p>
+                        <p><strong>Tools:</strong> Excel.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card left animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 3: Excel Dashboard</h3>
+                        <p><strong>Objective:</strong> Create initial pivot tables and charts.</p>
+                        <p><strong>Deliverables:</strong> Static Excel Dashboard.</p>
+                        <p><strong>Tools:</strong> Excel PivotTables.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card right animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 4: Power Query</h3>
+                        <p><strong>Objective:</strong> Automate data transformation steps.</p>
+                        <p><strong>Deliverables:</strong> Automated ETL Query.</p>
+                        <p><strong>Tools:</strong> Power BI / Power Query.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card left animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 5: Power BI DAX</h3>
+                        <p><strong>Objective:</strong> Build custom measures for KPIs.</p>
+                        <p><strong>Deliverables:</strong> Data Model with DAX calculations.</p>
+                        <p><strong>Tools:</strong> Power BI (DAX).</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card right animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 6: Executive Dashboard</h3>
+                        <p><strong>Objective:</strong> Design interactive UI for stakeholders.</p>
+                        <p><strong>Deliverables:</strong> Published PBIX File.</p>
+                        <p><strong>Tools:</strong> Power BI Desktop.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card left animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 7: Python Setup</h3>
+                        <p><strong>Objective:</strong> Initialize environment and import libraries.</p>
+                        <p><strong>Deliverables:</strong> requirements.txt, Jupyter Notebook init.</p>
+                        <p><strong>Tools:</strong> VS Code, Python.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card right animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 8: Cleaning & Feature Eng.</h3>
+                        <p><strong>Objective:</strong> Advanced cleaning and encoding variables.</p>
+                        <p><strong>Deliverables:</strong> Cleaned DataFrame.</p>
+                        <p><strong>Tools:</strong> Pandas, NumPy.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card left animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 9: EDA Tables</h3>
+                        <p><strong>Objective:</strong> Statistical analysis and correlation mapping.</p>
+                        <p><strong>Deliverables:</strong> Seaborn/Matplotlib charts.</p>
+                        <p><strong>Tools:</strong> Matplotlib, Seaborn.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-card right animate-on-scroll">
+                    <div class="glass-card card-content">
+                        <span class="status-badge">Pending</span>
+                        <h3>Practical 10: Automation App</h3>
+                        <p><strong>Objective:</strong> Wrap scripts into a web application.</p>
+                        <p><strong>Deliverables:</strong> Deployed Web App.</p>
+                        <p><strong>Tools:</strong> Streamlit, GitHub.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Folder Structure Section -->
+        <section id="folder-structure">
+            <h2 class="section-title">Folder Structure</h2>
+            <div class="code-block animate-on-scroll">
+<pre>
+📦 Healthcare-Insurance-Analytics
+ ┣ 📂 data
+ ┃ ┣ 📜 dataset_raw.csv
+ ┃ ┣ 📜 dataset_cleaned.csv
+ ┃ ┗ 📜 data_dictionary.md
+ ┣ 📂 notebooks
+ ┃ ┣ 📜 01_data_cleaning.ipynb
+ ┃ ┗ 📜 02_eda_visualizations.ipynb
+ ┣ 📂 dashboards
+ ┃ ┣ 📜 Excel_Dashboard.xlsx
+ ┃ ┗ 📜 PowerBI_Executive.pbix
+ ┣ 📂 app
+ ┃ ┣ 📜 app.py
+ ┃ ┗ 📜 requirements.txt
+ ┣ 📂 reports
+ ┃ ┣ 📜 report_p1.md
+ ┃ ┗ 📜 final_presentation.pdf
+ ┣ 📜 .gitignore
+ ┗ 📜 README.md
+</pre>
+            </div>
+        </section>
+
+        <!-- Tools Used Section -->
+        <section id="tools">
+            <h2 class="section-title">Tools Used</h2>
+            <div class="grid-4">
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-code"></i><h4>VS Code</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-file-excel"></i><h4>Excel</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-chart-pie"></i><h4>Power BI</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-bolt"></i><h4>Power Query</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-brands fa-python"></i><h4>Python</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-table"></i><h4>Pandas</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-calculator"></i><h4>NumPy</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-chart-column"></i><h4>Matplotlib</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-brands fa-git-alt"></i><h4>Git</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-brands fa-github"></i><h4>GitHub</h4></div>
+                <div class="glass-card tool-card animate-on-scroll"><i class="fa-solid fa-layer-group"></i><h4>Streamlit</h4></div>
+            </div>
+        </section>
+
+        <!-- Dataset Workflow -->
+        <section id="workflow">
+            <h2 class="section-title">Dataset Workflow</h2>
+            <div class="flow-diagram animate-on-scroll">
+                <div class="glass-card flow-node">Raw Dataset</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Data Dictionary</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Excel Cleaning</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">EDA</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power Query</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Power BI</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Python</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Visualization</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node">Automation</div>
+                <i class="fa-solid fa-arrow-down flow-arrow"></i>
+                <div class="glass-card flow-node" style="background: var(--accent-teal); color: white;">Deployment</div>
+            </div>
+        </section>
+
+        <!-- Deliverables -->
+        <section id="deliverables">
+            <h2 class="section-title">Project Deliverables</h2>
+            <div class="grid-3">
+                <div class="glass-card animate-on-scroll"><i class="fa-brands fa-markdown fa-2x"></i> <h3>README.md</h3></div>
+                <div class="glass-card animate-on-scroll"><i class="fa-solid fa-book fa-2x"></i> <h3>data_dictionary.md</h3></div>
+                <div class="glass-card animate-on-scroll"><i class="fa-solid fa-file-lines fa-2x"></i> <h3>report_p1.md</h3></div>
+                <div class="glass-card animate-on-scroll"><i class="fa-solid fa-file-csv fa-2x"></i> <h3>dataset_raw.csv</h3></div>
+                <div class="glass-card animate-on-scroll"><i class="fa-solid fa-chart-line fa-2x"></i> <h3>Power BI Dashboard</h3></div>
+                <div class="glass-card animate-on-scroll"><i class="fa-solid fa-book-open fa-2x"></i> <h3>Python Notebook</h3></div>
+                <div class="glass-card animate-on-scroll"><i class="fa-brands fa-github fa-2x"></i> <h3>GitHub Repository</h3></div>
+            </div>
+        </section>
+
+        <!-- Learning Journey -->
+        <section id="learning">
+            <h2 class="section-title">Learning Journey</h2>
+            <div class="grid-2">
+                <div class="glass-card animate-on-scroll"><h4>Practical 1</h4><p>Dataset Understanding & Profiling</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 2</h4><p>Data Cleaning & Transformation</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 3</h4><p>Business Analysis via Spreadsheets</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 4</h4><p>Automated ETL Processes</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 5</h4><p>Data Modeling & DAX Expressions</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 6</h4><p>Visual Storytelling & UX Design</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 7</h4><p>Environment Management in Python</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 8</h4><p>Programmatic Data Engineering</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 9</h4><p>Statistical EDA & Correlation Analysis</p></div>
+                <div class="glass-card animate-on-scroll"><h4>Practical 10</h4><p>App Deployment & Version Control</p></div>
+            </div>
+        </section>
+
+        <!-- Final Output Section -->
+        <section id="final-output">
+            <h2 class="section-title">Final Output</h2>
+            <div class="grid-2">
+                <div class="glass-card animate-on-scroll" style="text-align: center;">
+                    <i class="fa-solid fa-display fa-3x" style="color: var(--primary-blue); margin-bottom: 1rem;"></i>
+                    <h3>Professional Dashboard</h3>
+                    <p>Interactive Power BI workspace mapped to key business metrics.</p>
+                </div>
+                <div class="glass-card animate-on-scroll" style="text-align: center;">
+                    <i class="fa-solid fa-robot fa-3x" style="color: var(--accent-teal); margin-bottom: 1rem;"></i>
+                    <h3>EDA Automation App</h3>
+                    <p>Streamlit web application for real-time exploratory data analysis.</p>
+                </div>
+                <div class="glass-card animate-on-scroll" style="text-align: center;">
+                    <i class="fa-brands fa-github fa-3x" style="color: var(--text-main); margin-bottom: 1rem;"></i>
+                    <h3>GitHub Portfolio</h3>
+                    <p>Clean code, structured commits, and comprehensive readmes.</p>
+                </div>
+                <div class="glass-card animate-on-scroll" style="text-align: center;">
+                    <i class="fa-solid fa-briefcase fa-3x" style="color: var(--primary-blue); margin-bottom: 1rem;"></i>
+                    <h3>Interview Ready Project</h3>
+                    <p>End-to-end documentation proving analytical and technical competency.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <h3>Healthcare Insurance Analytics</h3>
+            <p>DataForge EDA Sprint 2026</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-light);">Created by [Your Name]</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth Scroll & Active Nav Link updating
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-links li a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((elem) => {
+            observer.observe(elem);
+        });
+
+        // Dark/Light Mode Toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        const icon = themeBtn.querySelector('i');
+
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Practical 01 - Excel Data Cleaning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#e9fbff,#f5fff7,#f3fbff);
+color:#284b63;
+
+}
+
+header{
+
+background:linear-gradient(135deg,#34b3d9,#6edcc4);
+padding:50px;
+text-align:center;
+color:white;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+}
+
+header h1{
+
+font-size:42px;
+
+}
+
+header h2{
+
+font-weight:400;
+margin-top:10px;
+
+}
+
+.container{
+
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.75);
+
+backdrop-filter:blur(18px);
+
+border-radius:20px;
+
+padding:30px;
+
+margin-bottom:30px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+border:1px solid rgba(255,255,255,.5);
+
+}
+
+.card h2{
+
+color:#118ab2;
+margin-bottom:15px;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+
+}
+
+table th{
+
+background:#52c7ea;
+color:white;
+padding:14px;
+
+}
+
+table td{
+
+padding:12px;
+border-bottom:1px solid #ddd;
+
+}
+
+ul{
+
+padding-left:25px;
+
+}
+
+li{
+
+margin:10px 0;
+
+}
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+
+}
+
+.box{
+
+background:linear-gradient(135deg,#9be7d8,#dffcf7);
+
+padding:25px;
+
+border-radius:18px;
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.box:hover{
+
+transform:translateY(-8px);
+
+}
+
+footer{
+
+text-align:center;
+
+padding:30px;
+
+background:#c8f6ee;
+
+margin-top:40px;
+
+font-weight:600;
+
+}
+
+.badge{
+
+display:inline-block;
+
+padding:8px 18px;
+
+background:#34c759;
+
+color:white;
+
+border-radius:30px;
+
+margin-top:15px;
+
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🏥 Healthcare Insurance Analytics</h1>
+
+<h2>Practical 01 - Excel Data Cleaning</h2>
+
+<div class="badge">Completed Successfully</div>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>🎯 Objective</h2>
+
+<p>
+
+The objective of this practical is to clean and prepare the Healthcare Insurance dataset using Microsoft Excel. Proper data cleaning ensures accuracy, consistency, and reliability before performing statistical analysis, Power BI reporting, and Python-based analytics.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📂 Dataset Information</h2>
+
+<table>
+
+<tr>
+
+<th>Property</th>
+
+<th>Value</th>
+
+</tr>
+
+<tr>
+
+<td>Dataset</td>
+
+<td>Healthcare Insurance Dataset</td>
+
+</tr>
+
+<tr>
+
+<td>Input File</td>
+
+<td>dataset_raw.csv</td>
+
+</tr>
+
+<tr>
+
+<td>Output File</td>
+
+<td>dataset_cleaned.xlsx</td>
+
+</tr>
+
+<tr>
+
+<td>Tool</td>
+
+<td>Microsoft Excel</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>🧹 Cleaning Operations</h2>
+
+<div class="grid">
+
+<div class="box">✅ Removed Duplicates</div>
+
+<div class="box">✅ Missing Values Handled</div>
+
+<div class="box">✅ Blank Rows Removed</div>
+
+<div class="box">✅ Standardized Text</div>
+
+<div class="box">✅ Data Types Verified</div>
+
+<div class="box">✅ Formatting Applied</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📚 Tasks Performed</h2>
+
+<ul>
+
+<li>Imported Healthcare Insurance Dataset</li>
+
+<li>Converted CSV to Excel Workbook</li>
+
+<li>Created Backup Sheet</li>
+
+<li>Converted Dataset into Excel Table</li>
+
+<li>Removed Duplicate Records</li>
+
+<li>Handled Missing Values</li>
+
+<li>Filled Missing Age using Median</li>
+
+<li>Removed Blank Rows</li>
+
+<li>Standardized Text Values</li>
+
+<li>Verified Data Types</li>
+
+<li>Formatted Numerical and Date Columns</li>
+
+<li>Saved Clean Dataset</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🎓 Learning Outcomes</h2>
+
+<ul>
+
+<li>Excel Data Cleaning Techniques</li>
+
+<li>Handling Missing Values</li>
+
+<li>Duplicate Removal</li>
+
+<li>Data Validation</li>
+
+<li>Formatting Best Practices</li>
+
+<li>Preparing Data for Analytics</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>✅ Conclusion</h2>
+
+<p>
+
+The Healthcare Insurance dataset has been successfully cleaned and transformed into a reliable dataset suitable for statistical analysis, Power BI dashboards, Python data processing, and the final capstone project.
+
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+Healthcare Insurance Analytics • DataForge Capstone Project • Practical 01
+
+</footer>
+
+</body>
+</html>
